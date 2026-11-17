@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DosenController;
 use App\Http\Controllers\TopikRisetController;
+use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\RuanganController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,11 +23,12 @@ Route::middleware('auth')->group(function () {
     
     Route::middleware('role:admin')->group(function () {
         Route::resource('topik', TopikRisetController::class)->except(['index', 'show']);
+        Route::resource('mahasiswa', MahasiswaController::class)->except(['index', 'show']);
         Route::resource('dosen', DosenController::class)->except(['index', 'show']);
         Route::resource('ruangan', RuanganController::class)->except(['index', 'show']);
     });
-
     Route::resource('topik', TopikRisetController::class)->only(['index', 'show']);
+    Route::resource('mahasiswa', MahasiswaController::class)->only(['index', 'show']);
     Route::resource('dosen', DosenController::class)->only(['index']);
     Route::resource('ruangan', RuanganController::class)->only(['index', 'show']);
 });
