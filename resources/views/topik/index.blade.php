@@ -16,9 +16,12 @@
             <nav>
                 <ul class="nav-menu">
                     <li><a href="#" class="nav-btn">Home</a></li>
+
                     <li><a href="{{ route('mahasiswa.index') }}" class="nav-btn">Mahasiswa</a></li>
-                    <li><a href="#" class="nav-btn">Dosen</a></li>
-                    <li><a href="#" class="nav-btn">Ruang Sidang</a></li>
+                    <li><a href="{{ route('dosen.index') }}" class="nav-btn">Dosen</a></li>
+                    <li><a href="{{ route('ruangan.index') }}" class="nav-btn">Ruang Sidang</a></li>
+
+
                     <li><a href="{{ route('topik.index') }}" class="active nav-btn">Topik Riset</a></li>
 
                     <li class="user-dropdown">
