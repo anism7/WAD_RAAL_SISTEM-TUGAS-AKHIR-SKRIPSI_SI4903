@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TopikRisetController;
+use App\Http\Controllers\MahasiswaController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -20,7 +21,9 @@ Route::middleware('auth')->group(function () {
     
     Route::middleware('role:admin')->group(function () {
         Route::resource('topik', TopikRisetController::class)->except(['index', 'show']);
+        Route::resource('mahasiswa', MahasiswaController::class)->except(['index', 'show']);
     });
 
     Route::resource('topik', TopikRisetController::class)->only(['index', 'show']);
+    Route::resource('mahasiswa', MahasiswaController::class)->only(['index', 'show']);
 });
