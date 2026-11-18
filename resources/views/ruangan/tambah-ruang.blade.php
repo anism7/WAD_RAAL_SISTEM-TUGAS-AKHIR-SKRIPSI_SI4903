@@ -92,7 +92,6 @@
 
             <div class="tombol-form">
                 <a href="{{ route('ruangan.index') }}" class="btn-kembali">Kembali</a>
-                    Kembali
                 </a>
 
                 <button type="submit" class="btn-simpan">
