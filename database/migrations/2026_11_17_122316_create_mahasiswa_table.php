@@ -10,16 +10,21 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('mahasiswa', function (Blueprint $table) {
-            $table->integer('id');               
-            $table->string('nama');   
-            $table->string('nim');     
-            $table->year('angkatan');
-            $table->integer('sks');        
-            $table->enum('status', ['Aktif', 'Cuti', 'Non-Aktif']);
-        });
+{
+
+    if (Schema::hasTable('mahasiswa')) {
+        return;
     }
+
+    Schema::create('mahasiswa', function (Blueprint $table) {
+        $table->integer('id', true);
+        $table->string('nama', 100);
+        $table->string('nim', 20);
+        $table->year('angkatan');
+        $table->integer('sks');
+        $table->enum('status', ['Aktif', 'Cuti', 'Non-Aktif']);
+    });
+}
 
     /**
      * Reverse the migrations.
