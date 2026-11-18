@@ -10,7 +10,6 @@
 <body>
 
 @php
-  // Hak akses di tampilan: hanya admin yang melihat tombol tambah/edit/hapus
   $isAdmin = auth()->user()->role === 'admin';
 @endphp
 
