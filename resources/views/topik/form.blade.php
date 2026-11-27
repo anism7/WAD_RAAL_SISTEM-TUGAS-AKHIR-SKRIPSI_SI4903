@@ -11,7 +11,7 @@
     <header class="navbar">
         <div class="nav-container">
             <a href="{{ route('topik.index') }}" class="nav-brand">
-                <span>iRiset</span>
+                <span>MySITA</span>
             </a>
             <nav>
                 <ul class="nav-menu">
@@ -97,7 +97,7 @@
     </main>
 
     <footer class="site-footer">
-        <p>&copy; 2026 iRiset - Kelompok 11</p>
+        <p>&copy; 2026 MySITA - Kelompok 11</p>
     </footer>
 
 </body>

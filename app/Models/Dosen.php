@@ -15,8 +15,6 @@ class Dosen extends Model
 
     protected $keyType = 'string';
 
-    public $timestamps = false;
-
     protected $fillable = [
         'nidn',
         'nama',

@@ -1,113 +1,139 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Data Mahasiswa</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="{{ asset('css/style_mhs.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Mahasiswa</title>
+    <link rel="stylesheet" href="{{ asset('css/style_topik.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/style_mhs.css') }}">
 </head>
 <body>
 
-@php
-  $isAdmin = auth()->user()->role === 'admin';
-@endphp
+    @php
+      $isAdmin = auth()->user()->role === 'admin';
+    @endphp
 
-<nav class="navbar navbar-dark bg-primary mb-4">
-  <div class="container">
-    <a class="navbar-brand" href="{{ route('mahasiswa.index') }}">Sistem Informasi TA &amp; Skripsi</a>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="{{ route('topik.index') }}" class="nav-brand">
+                <span>MySITA</span>
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-btn">Home</a></li>
+                    <li><a href="{{ route('mahasiswa.index') }}" class="active nav-btn">Mahasiswa</a></li>
+                    <li><a href="{{ route('dosen.index') }}" class="nav-btn">Dosen</a></li>
+                    <li><a href="{{ route('ruangan.index') }}" class="nav-btn">Ruang Sidang</a></li>
+                    <li><a href="{{ route('topik.index') }}" class="nav-btn">Topik Riset</a></li>
 
-    <div class="d-flex align-items-center gap-3">
-      <span class="navbar-text text-white">
-        {{ auth()->user()->name }}
-        <span class="badge text-bg-light text-uppercase">{{ auth()->user()->role }}</span>
-      </span>
-      <form action="{{ route('logout') }}" method="POST" class="m-0">
-        @csrf
-        <button type="submit" class="btn btn-sm btn-outline-light">Keluar</button>
-      </form>
-    </div>
-  </div>
-</nav>
+                    <li class="user-dropdown">
+                        <details class="user-dropdown-details">
+                            <summary class="user-dropdown-btn">
+                                <span class="user-avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
+                                <span class="user-name">{{ auth()->user()->name }}</span>
+                                <span class="dropdown-chevron">▼</span>
+                            </summary>
 
-<div class="container">
+                            <div class="dropdown-menu">
+                                <div class="dropdown-header">
+                                    <div class="dropdown-user-name">{{ auth()->user()->name }}</div>
+                                    <div class="dropdown-user-email">{{ auth()->user()->email }}</div>
+                                    <div class="dropdown-user-role">
+                                        Role: <span class="badge-role">{{ strtoupper(auth()->user()->role) }}</span>
+                                    </div>
+                                </div>
 
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <div>
-      <h2 class="page-title">Data Mahasiswa</h2>
-      <p class="page-subtitle">Total {{ $mahasiswa->count() }} mahasiswa peserta TA/Skripsi</p>
-    </div>
+                                <form action="{{ route('logout') }}" method="POST" class="dropdown-logout-form">
+                                    @csrf
+                                    <button type="submit" class="dropdown-logout-btn">
+                                        Logout
+                                    </button>
+                                </form>
+                            </div>
+                        </details>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
-    @if ($isAdmin)
-      <a href="{{ route('mahasiswa.create') }}" class="btn btn-primary">+ Tambah Data</a>
-    @endif
-  </div>
+    <main class="main-container">
+        <section class="page-header">
+            <h1 class="page-title">Data Mahasiswa</h1>
+            <p class="form-hint">Sistem Informasi Tugas Akhir dan Skripsi</p>
+        </section>
 
-  @if (session('success'))
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
-      {{ session('success') }}
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
-    </div>
-  @endif
+        @if (session('success'))
+            <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
 
-  <div class="card card-table">
-    <div class="table-responsive">
-      <table class="table table-hover mb-0">
-        <thead>
-          <tr>
-            <th scope="col">Nama Mahasiswa</th>
-            <th scope="col">NIM</th>
-            <th scope="col">Angkatan</th>
-            <th scope="col">SKS Lulus</th>
-            <th scope="col">Status Keaktifan</th>
-            @if ($isAdmin)
-              <th scope="col" class="text-end">Aksi</th>
+        <section class="action-toolbar">
+            <span class="mhs-count">{{ $mahasiswa->count() }} mahasiswa terdaftar</span>
+
+            @if($isAdmin)
+                <div class="btn-action">
+                    <a href="{{ route('mahasiswa.create') }}" class="btn-link">Tambah Mahasiswa</a>
+                </div>
             @endif
-          </tr>
-        </thead>
-        <tbody>
-          @forelse ($mahasiswa as $m)
-            @php
-              $warna = ['Aktif' => 'success', 'Cuti' => 'warning', 'Non-Aktif' => 'danger'][$m->status] ?? 'secondary';
-            @endphp
-            <tr>
-              <td class="fw-semibold">{{ $m->nama }}</td>
-              <td>{{ $m->nim }}</td>
-              <td>{{ $m->angkatan }}</td>
-              <td>{{ $m->sks }}</td>
-              <td><span class="badge badge-status text-bg-{{ $warna }}">{{ $m->status }}</span></td>
+        </section>
 
-              @if ($isAdmin)
-                <td class="text-end">
-                  <a href="{{ route('mahasiswa.edit', $m->id) }}" class="btn btn-sm btn-outline-warning">Edit</a>
+        <section class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>NIM</th>
+                        <th>Nama Lengkap</th>
+                        <th>Angkatan</th>
+                        <th>SKS Lulus</th>
+                        <th>Status Keaktifan</th>
+                        @if($isAdmin)
+                            <th class="col-aksi">Aksi</th>
+                        @endif
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($mahasiswa as $m)
+                        @php
+                            $badgeClass = match($m->status) {
+                                'Aktif' => 'badge-status-aktif',
+                                'Cuti' => 'badge-status-cuti',
+                                default => 'badge-status-nonaktif',
+                            };
+                        @endphp
+                        <tr>
+                            <td class="cell-nim">{{ $m->nim }}</td>
+                            <td class="cell-nama">{{ $m->nama }}</td>
+                            <td>{{ $m->angkatan }}</td>
+                            <td>{{ $m->sks }} SKS</td>
+                            <td>
+                                <span class="badge-status {{ $badgeClass }}">{{ $m->status }}</span>
+                            </td>
+                            @if($isAdmin)
+                                <td>
+                                    <div class="btn-action">
+                                        <a href="{{ route('mahasiswa.edit', $m->nim) }}" class="btn-edit">Edit</a>
 
-                  <form action="{{ route('mahasiswa.destroy', $m->id) }}" method="POST" class="d-inline"
-                        onsubmit="return confirm('Yakin hapus data {{ $m->nama }}?')">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn btn-sm btn-outline-danger">Hapus</button>
-                  </form>
-                </td>
-              @endif
-            </tr>
-          @empty
-            <tr>
-              <td colspan="{{ $isAdmin ? 6 : 5 }}" class="text-center text-muted py-5">
-                Belum ada data mahasiswa.
-              </td>
-            </tr>
-          @endforelse
-        </tbody>
-      </table>
-    </div>
-  </div>
+                                        <form action="{{ route('mahasiswa.destroy', $m->nim) }}" method="POST" style="display:inline;">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" onclick="return confirm('Yakin ingin menghapus data {{ $m->nama }}?')" class="btn-hapus">Hapus</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            @endif
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="{{ $isAdmin ? 6 : 5 }}" class="empty-row">Belum ada data mahasiswa.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </section>
+    </main>
 
-</div>
-
-<footer>
-  Modul Data Mahasiswa &middot; Pengembangan Aplikasi Web
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <footer class="site-footer">
+        <p>&copy; 2026 MySITA - Kelompok 11</p>
+    </footer>
 </body>
 </html>

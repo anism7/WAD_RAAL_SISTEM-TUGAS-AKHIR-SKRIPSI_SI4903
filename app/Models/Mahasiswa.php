@@ -7,8 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Mahasiswa extends Model
 {
     protected $table = 'mahasiswa';
-
-    public $timestamps = false;
+    protected $primaryKey = 'nim';
+    public $incrementing = false;
+    protected $keyType = 'string';
 
     protected $fillable = ['nim', 'nama', 'angkatan', 'sks', 'status'];
 }

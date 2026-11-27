@@ -43,7 +43,8 @@ class RuanganController extends Controller
             'status' => $request->status,
         ]);
 
-        return redirect()->route('ruangan.index');
+        return redirect()->route('ruangan.index')
+            ->with('success', 'Data ruangan berhasil ditambahkan.');
     }
 
     // Menampilkan form edit berdasarkan ID
@@ -75,7 +76,8 @@ class RuanganController extends Controller
             'status' => $request->status,
         ]);
 
-        return redirect()->route('ruangan.index');  
+        return redirect()->route('ruangan.index')
+            ->with('success', 'Data ruangan berhasil diperbarui.');  
     }
 
     // Menghapus data ruangan
@@ -84,6 +86,7 @@ class RuanganController extends Controller
         $ruangan = Ruangan::findOrFail($id);
         $ruangan->delete();
 
-        return redirect()->route('ruangan.index');
+        return redirect()->route('ruangan.index')
+            ->with('success', 'Data ruangan berhasil dihapus.');
     }
 }

@@ -8,7 +8,6 @@ class TopikRiset extends Model
 {
     protected $table = 'topik_riset';
     
-    public $timestamps = false; 
 
     protected $fillable = [
         'namaTopik',

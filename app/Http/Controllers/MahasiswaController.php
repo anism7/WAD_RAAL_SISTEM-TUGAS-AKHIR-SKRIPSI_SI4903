@@ -10,7 +10,7 @@ class MahasiswaController extends Controller
 {
     public function index()
     {
-        $mahasiswa = Mahasiswa::orderByDesc('id')->get();
+        $mahasiswa = Mahasiswa::orderBy('nama', 'asc')->get();
 
         return view('mahasiswa.index', compact('mahasiswa'));
     }
@@ -38,7 +38,7 @@ class MahasiswaController extends Controller
 
     public function update(Request $request, Mahasiswa $mahasiswa)
     {
-        $data = $request->validate($this->rules($mahasiswa->id));
+        $data = $request->validate($this->rules($mahasiswa->nim));
 
         $mahasiswa->update($data);
 
@@ -54,11 +54,11 @@ class MahasiswaController extends Controller
             ->with('success', 'Data berhasil dihapus!');
     }
 
-    private function rules(?int $id = null): array
+    private function rules(?string $nim = null): array
     {
         return [
             'nama'     => ['required', 'string', 'max:100'],
-            'nim'      => ['required', 'digits_between:1,20', Rule::unique('mahasiswa', 'nim')->ignore($id)],
+            'nim'      => ['required', 'digits_between:1,20', Rule::unique('mahasiswa', 'nim')->ignore($nim, 'nim')],
             'angkatan' => ['required', 'integer', 'between:2000,2100'],
             'sks'      => ['required', 'integer', 'between:0,200'],
             'status'   => ['required', Rule::in(['Aktif', 'Non-Aktif', 'Cuti'])],
