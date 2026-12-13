@@ -45,3 +45,6 @@ Route::get('/api/ruangan-public', function () {
 Route::get('/api/dosen-public', function () {
     return \App\Models\Dosen::all();
 });
+Route::get('/api/mahasiswa-public', function () {
+    return \App\Models\Mahasiswa::all();
+});
