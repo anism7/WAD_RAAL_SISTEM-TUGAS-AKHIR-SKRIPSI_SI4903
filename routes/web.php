@@ -39,9 +39,9 @@ Route::middleware('auth')->group(function () {
 Route::get('/api/topik-publik', function () {
     return \App\Models\TopikRiset::all();
 });
-Route::get('/api/ruangan', function () {
+Route::get('/api/ruangan-public', function () {
     return \App\Models\Ruangan::all();
 });
-Route::get('/api/dosen', function () {
+Route::get('/api/dosen-public', function () {
     return \App\Models\Dosen::all();
 });
