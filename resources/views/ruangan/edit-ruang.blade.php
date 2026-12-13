@@ -11,7 +11,7 @@
 
     <header class="navbar">
         <div class="nav-container">
-            <a href="{{ route('topik.index') }}" class="nav-brand">
+            <a href="{{ route('home') }}" class="nav-brand">
                 <span>MySITA</span>
             </a>
             <nav>

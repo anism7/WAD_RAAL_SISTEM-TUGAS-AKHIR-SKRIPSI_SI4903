@@ -15,12 +15,12 @@
 
     <header class="navbar">
         <div class="nav-container">
-            <a href="{{ route('topik.index') }}" class="nav-brand">
+            <a href="{{ route('home') }}" class="nav-brand">
                 <span>MySITA</span>
             </a>
             <nav>
                 <ul class="nav-menu">
-                    <li><a href="#" class="nav-btn">Home</a></li>
+                    <li><a href="{{ route('home') }}" class="nav-btn">Home</a></li>
                     <li><a href="{{ route('mahasiswa.index') }}" class="active nav-btn">Mahasiswa</a></li>
                     <li><a href="{{ route('dosen.index') }}" class="nav-btn">Dosen</a></li>
                     <li><a href="{{ route('ruangan.index') }}" class="nav-btn">Ruang Sidang</a></li>

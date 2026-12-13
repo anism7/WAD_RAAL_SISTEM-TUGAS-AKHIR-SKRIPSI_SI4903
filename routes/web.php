@@ -8,7 +8,7 @@ use App\Http\Controllers\RuanganController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return redirect()->route('topik.index');
+    return redirect()->route('home');
 });
 
 Route::middleware('guest')->group(function () {
@@ -19,6 +19,9 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
+    Route::get('/home', function () {
+        return view('home');
+    })->name('home');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     
     Route::middleware('role:admin')->group(function () {
@@ -27,12 +30,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('dosen', DosenController::class)->except(['index', 'show']);
         Route::resource('ruangan', RuanganController::class)->except(['index', 'show']);
     });
-    Route::resource('topik', TopikRisetController::class)->only(['index', 'show']);
-    Route::resource('mahasiswa', MahasiswaController::class)->only(['index', 'show']);
+    Route::resource('topik', TopikRisetController::class)->only(['index']);
+    Route::resource('mahasiswa', MahasiswaController::class)->only(['index']);
     Route::resource('dosen', DosenController::class)->only(['index']);
-    Route::resource('ruangan', RuanganController::class)->only(['index', 'show']);
-});
-
-Route::get('/api/dosen', function () {
-    return \App\Models\Dosen::all();
+    Route::resource('ruangan', RuanganController::class)->only(['index']);
 });

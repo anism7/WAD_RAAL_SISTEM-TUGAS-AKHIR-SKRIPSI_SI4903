@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - iRiset</title>
+    <title>Login ke MySITA</title>
     <link rel="stylesheet" href="{{ asset('css/style_topik.css') }}">
 </head>
 <body>
@@ -11,7 +11,7 @@
 <div class="auth-wrapper">
     <div class="auth-card">
         <div class="auth-header">
-            <h2 class="auth-title">Masuk ke iRiset</h2>
+            <h2 class="auth-title">Masuk ke MySITA</h2>
             <p class="auth-subtitle">Sistem Informasi Pengelolaan Topik Riset & TA</p>
         </div>
 

@@ -12,11 +12,13 @@ class TopikRisetController extends Controller
     {
         $query = TopikRiset::query();
 
-        if ($request->has('q') && $request->q != '') {
+        if ($request->filled('q')) {
             $search = $request->q;
-            $query->where('namaTopik', 'like', "%{$search}%")
+            $query->where(function ($q) use ($search) {
+                $q->where('namaTopik', 'like', "%{$search}%")
                   ->orWhere('kataKunci', 'like', "%{$search}%")
                   ->orWhere('rumpunIlmu', 'like', "%{$search}%");
+            });
         }
 
         $topik = $query->orderBy('id', 'desc')->get();
@@ -33,7 +35,7 @@ class TopikRisetController extends Controller
     // SIMPAN DATA BARU
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'namaTopik'  => 'required',
             'rumpunIlmu' => 'required',
             'kataKunci'  => 'required',
@@ -45,7 +47,7 @@ class TopikRisetController extends Controller
             'deskripsi.required'  => 'Deskripsi wajib diisi!!!',
         ]);
 
-        TopikRiset::create($request->all());
+        TopikRiset::create($validated);
 
         return redirect()->route('topik.index');
     }
@@ -60,7 +62,7 @@ class TopikRisetController extends Controller
     // UPDATE DATA
     public function update(Request $request, $id)
     {
-        $request->validate([
+        $validated = $request->validate([
             'namaTopik'  => 'required',
             'rumpunIlmu' => 'required',
             'kataKunci'  => 'required',
@@ -73,7 +75,7 @@ class TopikRisetController extends Controller
         ]);
 
         $topik = TopikRiset::findOrFail($id);
-        $topik->update($request->all());
+        $topik->update($validated);
 
         return redirect()->route('topik.index');
     }

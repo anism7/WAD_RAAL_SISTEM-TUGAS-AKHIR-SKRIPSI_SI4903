@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registrasi Akun - iRiset</title>
+    <title>Registrasi Akun - MySITA</title>
     <link rel="stylesheet" href="{{ asset('css/style_topik.css') }}">
 </head>
 <body>

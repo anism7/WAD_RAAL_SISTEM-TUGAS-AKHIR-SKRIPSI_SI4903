@@ -24,7 +24,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->intended('/topik');
+            return redirect()->route('home');
         }
         
         return back()->withErrors([
@@ -56,7 +56,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect('/topik');
+        return redirect()->route('home');
     }
 
     public function logout(Request $request)
