@@ -35,3 +35,13 @@ Route::middleware('auth')->group(function () {
     Route::resource('dosen', DosenController::class)->only(['index']);
     Route::resource('ruangan', RuanganController::class)->only(['index']);
 });
+
+Route::get('/api/topik-publik', function () {
+    return \App\Models\TopikRiset::all();
+});
+Route::get('/api/ruangan', function () {
+    return \App\Models\Ruangan::all();
+});
+Route::get('/api/dosen', function () {
+    return \App\Models\Dosen::all();
+});
