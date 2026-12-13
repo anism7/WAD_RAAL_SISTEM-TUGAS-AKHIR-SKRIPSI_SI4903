@@ -32,3 +32,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('dosen', DosenController::class)->only(['index']);
     Route::resource('ruangan', RuanganController::class)->only(['index', 'show']);
 });
+
+Route::get('/api/dosen', function () {
+    return \App\Models\Dosen::all();
+});
